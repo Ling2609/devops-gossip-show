@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DevOps gossip show</title>
+<meta name="description" content="A voiced cartoon show that teaches DevOps exam topics as gossip. Two hosts, Mei and Aina, watch characters such as Dev, Ops, Git, Docker and Terraform act out 31 short scenes, each ending in a question. Below the stage are Chinese and English memory rhymes, exam lines with hidden keywords, question patterns, case study practice and a quick quiz. Bright flat cartoon style. Also: DevOps revision, animated lesson, mnemonics, flashcards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>DevOps: the gossip show</h1><p id="len"></p></header>
+<main>
+<section id="player" aria-label="The show">
+  <div id="stage">
+    <svg id="back" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div id="where"></div>
+    <div id="board"></div>
+    <div id="cast" aria-hidden="true"></div>
+    <div id="fx" aria-hidden="true">&lt;bug/&gt;</div>
+    <div id="bub"><b></b><span></span></div>
+    <div id="cover"><button id="start" class="big">Start the gossip</button><button id="resume" hidden>Continue</button><p>Turn your sound on. Captions are always shown.</p></div>
+  </div>
+  <div id="ctl">
+    <button id="prev" aria-label="Previous scene">Back</button><button id="play" class="main">Play</button><button id="next" aria-label="Next scene">Next</button>
+    <button id="again">Replay</button>
+    <button id="mute" aria-pressed="false">Sound on</button>
+    <button id="ask" aria-pressed="true">Questions on</button>
+    <label for="rate">Speed <select id="rate"><option value=".85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select></label>
+    <button id="full">Full screen</button>
+  </div>
+  <div id="bar" aria-label="Scenes"></div>
+</section>
+<nav id="tabs" class="scroll" aria-label="Study tools">
+  <a href="#episodes">Episodes</a><a href="#memory">口诀 and stories</a><a href="#write">Write this</a><a href="#patterns">Question patterns</a><a href="#cases">Case practice</a><a href="#quiz">Quick quiz</a>
+</nav>
+<section class="tab" id="p-episodes"><h2>Six episodes, watch in any order</h2><p class="sub">A tick means you finished the scene. A cross means you missed its question, so watch that one again.</p><div id="eps"></div></section>
+<section class="tab" id="p-memory" hidden><h2>口诀: say it once, remember the list</h2><p class="sub">Tap a line to see what it stands for. Tap Listen to hear Ah Ma say it.</p>
+  <div class="row"><button id="hideall" aria-pressed="false">Hide the meanings</button></div><div id="kjs"></div>
+  <h2>English sentences</h2><div id="eng"></div>
+  <h2>Stories with the keywords inside</h2><p class="sub">Read a story once. Then hide the keywords and fill them in from memory. Tap a gap to check it.</p>
+  <div class="row"><button id="gaps" aria-pressed="false">Hide the keywords</button></div><div id="stories"></div></section>
+<section class="tab" id="p-write" hidden><h2>Lines to write in the exam</h2><p class="sub">These follow your slides and class notes. Hide the keywords, say the line aloud, then tap each gap to check.</p>
+  <div class="row"><button id="blank" aria-pressed="false">Hide the keywords</button></div><div id="lines"></div></section>
+<section class="tab" id="p-patterns" hidden><h2>The same six questions keep coming back</h2><p class="sub">Found by reading the questions in your 11 tutorials. These are tutorial patterns, not past exam papers, so use them to practise and not to skip topics.</p>
+  <div id="pats"></div>
+  <p class="note">The tutorials also change over time. Early ones ask you to define, state and explain. Tutorials 10 and 11 are full cases that ask you to critically evaluate, propose and justify. Practise those two the most.</p>
+  <h2>Five problems that keep appearing</h2><p class="sub">Spot the problem and you already know the fix.</p><div id="vils"></div></section>
+<section class="tab" id="p-cases" hidden><h2>Find the red flags</h2><p class="sub">Tap every sentence that shows a problem. Each one you find gives you a full answer: problem, fix, tool, and the link to the company.</p><div class="row" id="cpick"></div><div id="case"></div></section>
+<section class="tab" id="p-quiz" hidden><h2>Ten quick questions</h2><p class="sub">Questions you missed before come first.</p><div id="qz"></div></section>
+</main>
+<footer>Voices are computer generated. Episode 5 is based on Tutorial 9, because there are no Chapter 6 slides in the project.</footer>
+<script src="cast.js"></script><script src="data.js"></script><script src="study.js"></script><script src="show.js"></script>
+</body></html>
