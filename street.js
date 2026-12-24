@@ -14,7 +14,10 @@ const SECRETS = {
   robot: ['I compile, test and package the same way every time. People do not.', 'If a test fails, I stop the pipeline. The bug never reaches the users.', 'What I hand over at the end is called an artifact.'],
   terraform: ['Tell me what you want, not the steps. That is called declarative.', 'plan shows the changes. apply makes them.', 'My state file remembers what I built. Lose it and I forget your servers.'],
   cloud: ['Pay for what you use, and add more when the crowd comes.', 'Use two Availability Zones, so one failure does not close your shop.', 'S3 keeps files. RDS keeps relational data. Do not mix them up.'],
-  ansible: ['I am agentless. Give me SSH and a YAML playbook.', 'Run me ten times and the result is the same. That is idempotency.', 'Somebody edited one server by hand. Now it does not match. That is configuration drift.'],
+  ansible: ['I am agentless. Give me SSH and a YAML playbook.', 'Run me ten times and the result is the same. That is idempotency.', 'Consistency and traceability are my other two principles. Every server matches, and every change is in Git.', 'Somebody edited one server by hand. Now it does not match. That is configuration drift.'],
+  puppet: ['I live on every server as an agent. The Puppet master sends me updates regularly.', 'I am declarative, I speak Puppet DSL, and I suit large infrastructure.'],
+  chef: ['My recipes are in Ruby. Your slide lists me as imperative: step by step.', 'I handle complex logic, but I am the hardest to learn.'],
+  salt: ['Agent or agentless, both work. I use YAML with Jinja.', 'I am known for real-time response.'],
   monitor: ['I tell you that something is wrong. Logging helps you find out why.', 'CPU, memory, response time and error rate. I watch them all day.', 'When a number crosses the threshold, I send the alert before the customers do.'],
   quick: ['In a case study, quote my problem first. Then name the fix and the tool.', 'Never write only "use Docker". Say what it fixes for my company.', 'Every recommendation needs a reason that comes from the case.'],
   bank: ['I handle money, so I want approval, an audit trail and a rollback plan.', 'Critically evaluate means strengths, weaknesses and then a choice.', 'Admit one limitation of your choice. It shows judgement.'],
@@ -31,7 +34,7 @@ const SECRETS = {
   trad: ['I set up each server by hand. It takes days, and no two are the same.'],
   tofu: ['I am the open source fork of Terraform.'],
   pulumi: ['I do infrastructure as code in real languages, such as Python or TypeScript.'],
-  logger: ['I record what happened, line by line, with the time. Read me to find the root cause.'],
+  logger: ['I record what happened, line by line, with the time. Read me to find the root cause.', 'Collect, store, analyse, retain. That is my whole life.', 'Never put a password or a token in me.'],
   serverA: ['We three should be identical. Check our versions.'], serverB: ['Somebody changed me by hand and told no one.'], serverC: ['I missed the last update. The users noticed.']
 };
 const total = Object.values(SECRETS).flat().length;

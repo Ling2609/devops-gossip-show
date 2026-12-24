@@ -24,6 +24,7 @@ function topic(id) {
   const lines = el(t.sc.map(i => LINES[i]).join(''), 'lines');
   add('Remember', 'The meanings are hidden. Say each one aloud, then tap the line to check.', kbox, ...(lines.innerHTML ? [lines] : []));
   drawKj = () => { kbox.innerHTML = ks.map(x => rhyme(x[0].b, x[1])).join('') + (RHYMES[id] ? rhyme(RHYMES[id]) : ''); }; drawKj(); kbox.onclick = tap;
+  const refs = REFS[id]; if (refs) add('Look it up', 'The tables from your slides, in one place.', ...refs.map(r => el(`<h4>${h(r.t)}</h4><div class="tw">${table(r.h.map(h), r.r, y => `<tr>${y.map((z, i) => i ? `<td>${h(z)}</td>` : `<td><b>${h(z)}</b></td>`).join('')}</tr>`)}</div>${r.n ? `<p class="src">${h(r.n)}</p>` : ''}`, 'ref' + (r.h.length > 3 ? ' wide' : ''))));
   const ps = PAIRS.filter(p => p.r === id); if (ps.length) add('Tell them apart', '', el(ps.map(pair).join(''), 'pairs'));
   add('Do it', '', ...PLAYS[id].map((p, i) => play(p, id + i)));
   add('Check', 'Get them all right to finish this step.', quiz(id));

@@ -494,7 +494,7 @@ Question: Which IaC tool uses general languages such as Python and TypeScript? A
 
 ## Episode 5: Three Servers, One Lie
 
-Tutorial 9
+Ch 6–7 · Tutorial 9
 
 ### The strict auntie
 
@@ -506,9 +506,9 @@ Tutorial 9
 
 **Auntie Ansible:** Idempotence. Press the on switch ten times. The light is still just on.
 
-**Auntie Ansible:** Desired state. Java twenty-one must be installed. I don't care how.
+**Auntie Ansible:** Consistency. I declare one desired state, and every server must match it.
 
-**Auntie Ansible:** Version control. One master copy. I know exactly who touched it.
+**Auntie Ansible:** Traceability. Every change is in version control. I know exactly who touched it.
 
 **Aina:** Terrifying. I love her.
 
@@ -516,7 +516,7 @@ Tutorial 9
 
 **Ah Ma:** Same switch, same light. Say what, not how. Save it in Git. (做几次都一样，只讲结果不讲怎样，存进仓库有本账。)
 
-Question: You run the same playbook 100 times and the server ends up the same. What is this? Answer: Idempotence. Idempotence: the same configuration always gives the same end state.
+Question: You run the same playbook 100 times and the server ends up the same. What is this? Answer: Idempotency. Idempotency (or idempotence): the same configuration always gives the same end state.
 
 ### The hotel that gave three answers
 
@@ -548,6 +548,58 @@ Question: You run the same playbook 100 times and the server ends up the same. W
 
 Question: Server C runs app 1.8 while A and B run 2.0. What do you write next? Answer: The impact: some users get old logic and bookings may fail. Name the inconsistency, name the server, then give an impact the user can feel.
 
+### Four tools, one job
+
+**Mei:** The hotel needs one person to look after all its servers. Four people came for the interview.
+
+**Puppet:** I put an agent on every server, and my master sends them updates. I manage the big places.
+
+**Chef:** I write recipes in Ruby, step by step. Imperative! For complicated logic, call me.
+
+**Auntie Ansible:** I install nothing. I bring S S H and YAML, and I leave. Simple. Easy to learn.
+
+**SaltStack:** Agent or no agent, up to you. YAML with Jinja. And I respond in real time.
+
+**Aina:** So Chef gives steps, and the other three just say the result?
+
+**Mei:** Yes. Declarative says what you want. Nginx must be present.
+
+**Mei:** Imperative gives every command, one by one, like a shell script.
+
+**Ah Ma:** Puppet plants an agent. Chef cooks step by step. Ansible arrives alone. Salt goes either way. (木偶派人驻，大厨一步步。阿姨空手来，盐巴都可以。)
+
+**Aina:** Auntie got the job, didn't she?
+
+**Auntie Ansible:** I start on Monday.
+
+Question: Which tool does your Chapter 6 table list as imperative? Answer: Chef. Chef uses Ruby and step-by-step recipes. The table lists Puppet, Ansible and SaltStack as declarative.
+
+### Auntie's house rules
+
+**Auntie Ansible:** Who typed directly into the live server?
+
+**Dev:** Only one line. In the Nginx config. To make it quick.
+
+**Mei:** And now one server behaves differently. Some users get errors, some do not. Very hard to debug.
+
+**Auntie Ansible:** Packages and config files. That is my business.
+
+**Auntie Ansible:** Network, timezone, user accounts. Also my business.
+
+**Aina:** So with her, everything matches and deployment is faster. Without her, you get inconsistencies, errors and delays.
+
+**Auntie Ansible:** Rule one. Every change goes in Git. Rule two. Test it in staging first.
+
+**Auntie Ansible:** Rule three. Passwords never go in the code!
+
+**Mei:** Environment variables are basic protection. A vault is stronger, because it encrypts the secrets.
+
+**Dev:** I will delete that line now.
+
+**Ah Ma:** Save it. Rehearse it. Lock it. (改动进仓库，上线先彩排，密码锁起来。)
+
+Question: Where should a database password go? Answer: In a vault tool. A vault encrypts secrets and controls access. Environment variables are the basic option. Code is never the place.
+
 ### The neighbour and the diary
 
 **Monitoring:** Something is happening! Right now! Come and see!
@@ -572,9 +624,33 @@ Question: Server C runs app 1.8 while A and B run 2.0. What do you write next? A
 
 Question: The error rate jumped and an alert fired. Now you need the reason. Where do you look? Answer: The logs. Monitoring detects. Logs explain what happened and why.
 
+### The neighbour who shouted too much
+
+**Ops:** Forty alerts since breakfast. I stopped reading them.
+
+**Mei:** That is the danger. Too many alerts, and nobody hears the real one.
+
+**Monitoring:** I see the memory climbing before the server crashes. That is my real job.
+
+**Mei:** S L A means service level agreement. It is the service you promised the customer.
+
+**Aina:** And when something breaks, she helps you find it and respond.
+
+**Monitoring:** CPU, memory, disk. That is the machine.
+
+**Monitoring:** Uptime, response time, error rate. That is what the users feel.
+
+**Ops:** So give me clear thresholds. Ninety percent CPU, then you shout. Not before.
+
+**Monitoring:** Fine. And I will draw you a dashboard, for the servers and the applications.
+
+**Ah Ma:** Can Mei date Uncle Ravi's ex? (忙不忙，满不满，慢不慢。在不在，快不快，错没错。)
+
+Question: The team ignores alerts because there are too many. What do you fix first? Answer: Set meaningful thresholds and send fewer alerts. An alert should mean that somebody must act. Too many alerts hide the real one.
+
 ### Guess the log
 
-**Logging:** Five notes under my door this morning. Guess who sent them.
+**Logging:** Six notes under my door this morning. Guess who sent them.
 
 **Aina:** A payment error. That's the application log.
 
@@ -586,13 +662,63 @@ Question: The error rate jumped and an alert fired. Now you need the reason. Whe
 
 **Aina:** The firewall blocked a port. Network log.
 
+**Mei:** An exception with a stack trace. Somebody fainted. Crash log.
+
+**Mei:** The first three are structured. The last three are usually plain text, so unstructured.
+
 **Mei:** Curly brackets with key and value, that's structured. A plain sentence is unstructured.
 
 **Aina:** And DevOps prefers structured, because tools can filter and query it by field. Fast.
 
-**Ah Ma:** Auntie Always Asks Silly Neighbours. (错、访、审、系、网，五张字条五个样。)
+**Ah Ma:** Auntie Always Asks Silly Neighbours' Cats. (应用访问审计，系统网络崩溃，六张字条六个样。)
 
 Question: {"userId":"admin001","action":"UPDATE_PRODUCT_PRICE"} What type is it? Answer: Structured, audit log. It records who did a sensitive action. That is an audit log, in JSON.
+
+### The life of a diary
+
+**Aina:** Does he keep those diaries forever?
+
+**Logging:** No. Every entry has four stages in its life.
+
+**Logging:** Collection. Every service writes, and I gather it.
+
+**Logging:** Storage. One central place, so nobody runs from server to server.
+
+**Logging:** Analysis. I parse it, I draw it, and I look for patterns.
+
+**Logging:** Retention. I keep it for a set time. Then I archive it, or I delete it.
+
+**Mei:** Use the right level. And never write passwords or tokens in a log.
+
+**Aina:** One structured format. And rotate old logs, so the disk does not fill up.
+
+**Monitoring:** My team is Prometheus, Grafana and Alertmanager.
+
+**Logging:** For logs, Loki, Promtail and Grafana. For heavy searching, the Elastic Stack.
+
+**Ah Ma:** Catch it. Store it. Study it. Shred it. (收进来，放一起，看仔细，到期理。)
+
+Question: Logs older than 90 days are archived, then deleted. Which stage is this? Answer: Retention. Retention decides how long to keep logs, and when to archive or delete them.
+
+### The robot arm with a fever
+
+**Mei:** Last gossip from this street. A car factory. The robot arm got hot.
+
+**Monitoring:** The temperature is too high! Prometheus sees it on the sensor. Grafana shows the technicians.
+
+**Build robot:** I have worked three shifts. Nobody checked my schedule.
+
+**Logging:** It is all in my diary. A scheduling error. They never let him rest.
+
+**Mei:** So they changed the schedule, and the arm did not break.
+
+**Aina:** Monitoring found the heat. The logs explained it. And the traffic light?
+
+**Mei:** Same story. Prometheus saw it go down. The logs, through Fluentd, showed a power surge. So they added surge protectors.
+
+**Aina:** Detect, alert, explain, fix. I can use that for any company.
+
+Question: The traffic light failed and an alert fired. What did the logs add? Answer: The cause: a power surge. Monitoring found the failure. The logs showed why, so the fix was surge protectors.
 
 ## Episode 6: The Big Cases
 

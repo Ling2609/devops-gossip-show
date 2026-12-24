@@ -1,6 +1,6 @@
 # DevOps: the gossip show (CT142-3-3)
 
-A voiced cartoon revision show: 31 short scenes, about 19 minutes, plus 14 topic pages. Each topic goes from the story to a written answer: watch, remember, do, check, write.
+A voiced cartoon revision show: 36 short scenes, about 22 minutes, plus 16 topic pages. Each topic goes from the story to a written answer: watch, remember, do, check, write.
 
 It opens on Gossip Street. Every window is a topic, and its light comes on when you finish it. Tap the people to hear a fact worth marks. The notebook under the street saves what they say.
 
@@ -21,6 +21,8 @@ Open `index.html` in Chrome or Edge. Keep the `audio` folder next to it: it hold
 | `street.js` | Gossip Street, the secrets, the notebook, reactions and dragging |
 | `audio/` | One recording per scene. Files ending in `-zh` have the Chinese memory line |
 | `SCRIPT.md` | The full script as text |
+
+The content follows lecture chapters 1 to 7 and Tutorials 1 to 11.
 
 Voices are computer generated: Kokoro for English, and a Matcha-TTS model trained on the Baker dataset for Mandarin. That dataset is for non-commercial use.
 

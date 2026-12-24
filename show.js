@@ -5,6 +5,12 @@ const SC = EPISODES.flatMap((e, ei) => e.scenes.map((s, i) => ({...s, ep: e, fir
 const KEY = 'devops-gossip-1';
 let P = {seen: {}, weak: {}, at: 0, ok: {}, play: {}, d: {}, paper: null, lang: 'en'};
 try { P = {...P, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch (e) {}
+/* Episode 5 grew from 4 scenes to 9, so progress saved before that moves to the new scene numbers */
+if (!P.v) {
+  const to = i => i < 24 ? i : i === 24 ? 26 : i === 25 ? 28 : i + 5, q = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [/^s\d+$/.test(k) ? 's' + to(+k.slice(1)) : k, v]));
+  P.seen = Object.fromEntries(Object.entries(P.seen).map(([k, v]) => [to(+k), v])); P.ok = q(P.ok); P.weak = q(P.weak); P.at = to(P.at);
+  const {mon0, mon1, mon2, ...rest} = P.play; P.play = {...rest, ...(mon0 && {log0: 1}), ...(mon1 && {mon0: 1}), ...(mon2 && {mon1: 1})}; P.v = 2;
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
 const zh = () => P.lang === 'zh', T = i => zh() && TIMES_ZH[i] || TIMES[i], src = i => `audio/${String(i + 1).padStart(2, '0')}${zh() && TIMES_ZH[i] ? '-zh' : ''}.mp3`;
 const say = b => zh() && b.zh || b;
@@ -144,7 +150,7 @@ function marks() {
   window.SHOW?.refresh?.();
 }
 function stopClip() { $('ahma').classList.remove('talk'); if (clip) { clip = 0; au.pause(); au.src = src(si); au.currentTime = base; au.playbackRate = rate; } }
-const rhyme = (r, k) => { const b = say(r), cn = zh(); return `<div class="env ${cn ? 'cn' : ''}${b.i.every(x => x[0].length < (cn ? 3 : 11)) && b.i.length > 3 ? ' two' : ''}"><div class="top"><h3>${h(b.t)}</h3>${k == null ? '' : `<button data-k="${k}">Listen</button>`}</div>${b.i.map(x => `<button class="p"><i${cn ? ' lang="zh"' : ''}>${h(x[0])}</i><span>${h(x[1])}</span></button>`).join('')}</div>`; };
+const rhyme = (r, k) => { const b = say(r), cn = zh(); return `<div class="env ${cn ? 'cn' : ''}${b.i.every(x => x[0].length < (cn ? 3 : 12) && (cn || !x[0].includes(' '))) && b.i.length > 3 ? ' two' : ''}"><div class="top"><h3>${h(b.t)}</h3>${k == null ? '' : `<button data-k="${k}">Listen</button>`}</div>${b.i.map(x => `<button class="p"><i${cn ? ' lang="zh"' : ''}>${h(x[0])}</i><span>${h(x[1])}</span></button>`).join('')}</div>`; };
 const KJ = SC.flatMap((s, i) => s.boards.filter(b => b.k === 'kj').map(b => ({b, sc: i, l: s.lines.findIndex(l => l.w === 'N')})));
 function hear(k) { stopClip(); if (playing) pause(); base = now(); k = KJ[k]; const t = T(k.sc); timer = false; au.src = src(k.sc); au.currentTime = Math.max(0, t.s[k.l] - .05); au.playbackRate = 1; clip = t.e[k.l] + .12; $('ahma').classList.add('talk'); au.play().catch(() => { clip = 0; }); }
 const tap = e => { const p = e.target.closest('.p'), b = e.target.closest('[data-k]'); if (p) p.classList.toggle('show'); if (b) hear(+b.dataset.k); };

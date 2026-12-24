@@ -157,3 +157,7 @@ header p,#top .seg>span{color:#e9d5f2}h1{color:#ffd23f}#top button{background:#0
 @media(max-width:700px){.orb{width:58px;height:58px;margin:4px;box-shadow:light-dark(0 0 0 8px #ffd23f55,inset -15px -5px 0 #d9c58f)}.road{grid-template-columns:repeat(6,232px)}.hero2 .view{height:auto;flex-direction:column;align-items:center}.hero2 .ttl{margin:12px;max-width:none;align-self:stretch}.hero2 .front{margin:0}.hero2 .who{width:84px}.ama{gap:16px}.ama .who{width:84px}.say{padding:12px 14px}.say h2{font-size:22px}.qs{padding:14px 12px 0;gap:16px;min-height:190px}.qs .who{width:84px}#qz .qs .q{font-size:19px}#pop .who{width:84px}#pop p{font-size:15px;max-width:180px}.dots{gap:4px}}
 .who[class*="m-"]::before{font-size:28px;top:-12px}
 @media(max-width:700px){#pop:not(.win) p{display:none}}
+
+.ref{background:var(--panel);border-radius:18px;padding:16px 18px;margin-bottom:14px}.ref h4{font:700 20px/1.2 var(--disp);margin:0 0 6px}.ref .src{margin:10px 0 0}@media(max-width:700px){.ref{padding:14px}.wide .gt{min-width:520px}}
+.wide .gt td,.wide .gt th{overflow-wrap:normal}@media(max-width:700px){.wide .gt{min-width:640px}}
+@media(min-width:1000px){.sky{position:relative;z-index:1;pointer-events:none}.sky>*{pointer-events:auto}.sky>div{max-width:640px}.road{margin-top:-120px}}
