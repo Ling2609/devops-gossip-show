@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>DevOps gossip show</title>
-<meta name="description" content="A voiced cartoon show that teaches DevOps exam topics as gossip. Two hosts, Mei and Aina, watch characters such as Dev, Ops, Git, Docker and Terraform act out 31 short scenes, each ending in a question. Below the stage are 14 topic pages with hands-on tasks (typing Git and Docker commands, ordering a Dockerfile, sorting logs), memory lines in English or Chinese, keyword pairs, written questions with key point checks and model answers, four practice papers and a quick quiz. Bright flat cartoon style. Also: DevOps revision, animated lesson, mnemonics, flashcards.">
+<meta name="description" content="A voiced cartoon show that teaches DevOps exam topics as gossip. Two hosts, Mei and Aina, watch characters such as Dev, Ops, Git, Docker and Terraform act out 31 short scenes, each ending in a question. Tabs at the top open 14 topic pages with hands-on tasks (typing Git and Docker commands, ordering a Dockerfile, sorting logs), memory lines in English or Chinese, keyword pairs, written questions with key point checks and model answers, four practice papers and a quick quiz. Bright flat cartoon style. Also: DevOps revision, animated lesson, mnemonics, flashcards.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -9,6 +9,10 @@
 <body>
 <header><h1>DevOps: the gossip show</h1><p id="len"></p><div id="top"><span class="seg" role="group" aria-label="Language of the memory lines"><span>Memory lines</span><button data-lang="en">English</button><button data-lang="zh" lang="zh">中文</button></span><button id="theme">Light mode</button></div></header>
 <main>
+<nav id="tabs" class="scroll" aria-label="Pages">
+  <a href="#watch">Watch</a><a href="#topics">Topics</a><a href="#memory">Memory lines</a><a href="#pairs">Keyword pairs</a><a href="#patterns">Question patterns</a><a href="#cases">Case practice</a><a href="#paper">Practice papers</a><a href="#quiz">Quick quiz</a>
+</nav>
+<section class="tab" id="p-watch">
 <section id="player" aria-label="The show">
   <div id="stage">
     <svg id="back" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
@@ -29,10 +33,8 @@
   </div>
   <div id="bar" aria-label="Scenes"></div>
 </section>
-<nav id="tabs" class="scroll" aria-label="Study tools">
-  <a href="#topics">Topics</a><a href="#memory">Memory lines</a><a href="#pairs">Keyword pairs</a><a href="#patterns">Question patterns</a><a href="#cases">Case practice</a><a href="#paper">Practice papers</a><a href="#quiz">Quick quiz</a>
-</nav>
-<section class="tab" id="p-topics"><h2>14 topics, one page each</h2><p class="sub">Each page takes you from the story to a full written answer: watch, remember, do, check, write.</p><p id="nextup"></p><div id="eps"></div></section>
+<h2>All 31 scenes</h2><p class="sub">Watch in any order. A tick means you finished the scene. A cross means you missed its question.</p><div id="sclist" class="eps"></div></section>
+<section class="tab" id="p-topics" hidden><h2>14 topics, one page each</h2><p class="sub">Each page takes you from the story to a full written answer: watch, remember, do, check, write.</p><p id="nextup"></p><div id="eps" class="eps"></div></section>
 <section class="tab" id="p-topic" hidden></section>
 <section class="tab" id="p-memory" hidden><h2>Memory lines: say it once, remember the list</h2><p class="sub">Tap a line to see what it stands for. Tap Listen to hear Ah Ma say it.</p>
   <div class="row"><button id="hideall" aria-pressed="false">Hide the meanings</button><span class="seg" role="group" aria-label="Language of the memory lines"><button data-lang="en">English</button><button data-lang="zh" lang="zh">中文</button></span></div><div id="kjs"></div>

@@ -9,6 +9,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch
 const zh = () => P.lang === 'zh', T = i => zh() && TIMES_ZH[i] || TIMES[i], src = i => `audio/${String(i + 1).padStart(2, '0')}${zh() && TIMES_ZH[i] ? '-zh' : ''}.mp3`;
 const say = b => zh() && b.zh || b;
 const mark = (id, ok) => { if (ok) { P.ok[id] = 1; delete P.weak[id]; } else { P.weak[id] = 1; delete P.ok[id]; } save(); marks(); };
+const wide = () => $('stage').clientWidth || Math.min(innerWidth - 32, 1040);
 const mix = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 const bold = (s, f) => h(s).replace(/\*\*(.+?)\*\*/g, f);
 
@@ -34,7 +35,7 @@ function go(i, start) {
   if (s.prop === 'wall') who.splice(2, 0, null);
   $('back').innerHTML = BACK[s.ep.n];
   $('where').textContent = `Episode ${s.ep.n}: ${s.ep.t}`;
-  const phone = $('stage').clientWidth < 600, a = phone ? 11 : 8.5;
+  const phone = wide() < 600, a = phone ? 11 : 8.5;
   $('cast').innerHTML = who.map((w, k) => { const x = a + (100 - 2 * a) * k / (who.length - 1); return w ? `<div class="ch out" id="c-${w}" style="--x:${x}%" data-x="${x}"><svg viewBox="0 0 200 270">${CAST[w]()}</svg><em>${NAMES[w]}</em></div>` : `<div class="wall" style="left:${x}%"></div>`; }).join('');
   document.querySelectorAll('#cast .ch').forEach((c, k) => { if (c.id !== 'c-N') setTimeout(() => c.classList.remove('out'), 60 + k * 90); });
   $('bub').className = ''; $('fx').className = '';
@@ -44,7 +45,7 @@ function go(i, start) {
 /* ---------- the board ---------- */
 const it = (i, r, x, tag = 'div', c = '') => `<${tag} class="it ${c} ${i >= r ? 'off' : ''}">${x}</${tag}>`;
 const draw = {
-  list: b => `<div class="card"><h4>${h(b.t)}</h4><div class="list" style="--c:${b.i.length > 3 && $('stage').clientWidth > 600 ? 2 : 1}">${b.i.map(x => it(1, 0, `<b>${h(x[0])}</b>${x[1] ? ` <span>${h(x[1])}</span>` : ''}`)).join('')}</div></div>`,
+  list: b => `<div class="card"><h4>${h(b.t)}</h4><div class="list" style="--c:${b.i.length > 3 && wide() > 600 ? 2 : 1}">${b.i.map(x => it(1, 0, `<b>${h(x[0])}</b>${x[1] ? ` <span>${h(x[1])}</span>` : ''}`)).join('')}</div></div>`,
   flow: b => `<div class="card"><h4>${h(b.t)}</h4><div class="flow">${b.i.map(x => it(1, 0, `<b>${h(x[0])}</b>${x[1] ? `<span>${h(x[1])}</span>` : ''}`)).join('')}</div></div>`,
   vs: b => `<div class="card vs">${b.t ? `<h4>${h(b.t)}</h4>` : ''}<table><tr>${b.h.map(x => `<th>${h(x)}</th>`).join('')}</tr>${b.i.map(r => it(1, b.tb ? 9 : 0, r.map(x => x[0] === '!' ? `<td data-odd>${h(x.slice(1))}</td>` : `<td>${h(x)}</td>`).join(''), 'tr')).join('')}</table></div>`,
   code: b => `<div class="card code"><h4>${h(b.t)}</h4><pre>${b.i.map(x => it(1, 0, h(x))).join('')}</pre></div>`,
@@ -52,7 +53,7 @@ const draw = {
   kj: (b, dur) => { b = say(b); const long = !zh() && b.i.some(x => x[0].includes(' ')); return `<div class="card kj ${zh() ? 'cn' : long ? 'long' : 'acro'}"><h4>${zh() ? '口诀: ' : ''}${h(b.t)}</h4><div class="g">${b.i.map((x, i) => `<div style="animation-delay:${(i * dur / b.i.length).toFixed(2)}s"><i>${h(x[0])}</i><span>${h(x[1])}</span></div>`).join('')}</div></div>`; }
 };
 function fit() {
-  const B = $('board'), w = $('stage').clientWidth, c = B.firstElementChild; if (!c) return;
+  const B = $('board'), w = wide(), c = B.firstElementChild; if (!c) return;
   let f = Math.min(30, w < 600 ? 17 : w / 50);
   for (; f > 11; f -= .5) { B.style.setProperty('--fs', f + 'px'); if (c.scrollHeight <= B.clientHeight + 1 && c.offsetHeight <= B.clientHeight + 1 && c.scrollWidth <= c.clientWidth + 1) break; }
 }
@@ -79,7 +80,7 @@ function line(i) {
   document.querySelectorAll('#cast .ch').forEach(c => { c.className = 'ch' + (c === el ? ' talk ' + (MOOD[l.m] || '') : c.id === 'c-N' && !s.lines.slice(0, i).some(x => x.w === 'N') ? ' out' : ' dim'); });
   const x = +el.dataset.x;
   B.className = 'on' + (l.w === 'N' && zh() ? ' zh' : ''); B.firstChild.textContent = NAMES[l.w]; B.lastChild.textContent = zh() && l.zh || l.x;
-  B.style.setProperty('--l', '50%'); const W = $('stage').clientWidth, half = B.offsetWidth / 2 / W * 100 + 1.5, c = Math.max(half, Math.min(100 - half, x));
+  B.style.setProperty('--l', '50%'); const W = wide(), half = B.offsetWidth / 2 / W * 100 + 1.5, c = Math.max(half, Math.min(100 - half, x));
   B.style.setProperty('--l', c + '%'); B.style.setProperty('--t', Math.max(22, Math.min(B.offsetWidth - 22, (x - c) / 100 * W + B.offsetWidth / 2)) + 'px');
   $('fx').className = si === 0 && i === 3 ? 'go' : '';
 }
@@ -97,7 +98,7 @@ function done() {
   const q = SC[si].quiz;
   if (q && asking) ask(q); else if (si < SC.length - 1) go(si + 1, true); else finish();
 }
-function finish() { bi = 'end'; $('bub').className = ''; $('board').innerHTML = `<div class="card ask"><h4>That is the whole story.</h4><p>${Object.keys(P.weak).length ? 'You still have ' + Object.keys(P.weak).length + ' missed questions. Clear them in the quick quiz.' : 'Now try the case practice below.'}</p><button class="go">Go there</button></div>`; $('board').querySelector('.go').onclick = () => { location.hash = Object.keys(P.weak).length ? 'quiz' : 'cases'; $('tabs').scrollIntoView(); }; fit(); }
+function finish() { bi = 'end'; $('bub').className = ''; $('board').innerHTML = `<div class="card ask"><h4>That is the whole story.</h4><p>${Object.keys(P.weak).length ? 'You still have ' + Object.keys(P.weak).length + ' missed questions. Clear them in the quick quiz.' : 'Now try the case practice below.'}</p><button class="go">Go there</button></div>`; $('board').querySelector('.go').onclick = () => { location.hash = Object.keys(P.weak).length ? 'quiz' : 'cases'; }; fit(); }
 function ask(q) {
   bi = 'q'; $('bub').className = ''; const o = mix(q.o.map((x, i) => [x, i === q.a])), me = si;
   $('board').innerHTML = `<div class="card ask"><h4>${h(q.q)}</h4><div class="o">${o.map(x => `<button>${h(x[0])}</button>`).join('')}</div></div>`; fit();
@@ -122,6 +123,7 @@ $('ask').onclick = e => { asking = !asking; e.target.textContent = asking ? 'Que
 $('rate').onchange = e => { const t = now(); rate = +e.target.value; au.playbackRate = rate; if (timer) seek(t); };
 $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen?.())?.catch?.(() => {});
 addEventListener('keydown', e => {
+  if ($('p-watch').hidden) return;
   if (/^(BUTTON|A)$/.test(e.target.tagName) && e.key === ' ' || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === ' ') { e.preventDefault(); $('play').click(); } else if (e.key === 'ArrowRight') $('next').click(); else if (e.key === 'ArrowLeft') $('prev').click();
 });
@@ -132,10 +134,13 @@ const mins = Math.round(TIMES.reduce((a, t) => a + t.d, 0) / 60);
 $('len').textContent = `${SC.length} short scenes, about ${mins} minutes in total`;
 $('bar').innerHTML = SC.map((s, i) => `<button title="${h(s.t)}" aria-label="${h(s.t)}" class="${s.first ? 'f' : ''}"></button>`).join('');
 [...$('bar').children].forEach((b, i) => b.onclick = () => go(i, true));
-const watch = i => { go(i, true); $('player').scrollIntoView({behavior: 'smooth'}); };
+const watch = i => { SHOW.open('watch'); go(i, true); };
+let n = 0;
+$('sclist').innerHTML = EPISODES.map(e => `<div style="--c:${COL[e.n]}"><h3>${e.n}. ${h(e.t)}</h3><small>${h(e.sub)}</small>${e.scenes.map(s => `<button class="scb" data-i="${n++}"><span>${h(s.t)}</span><span class="st"></span></button>`).join('')}</div>`).join('');
+$('sclist').onclick = e => { const b = e.target.closest('button'); if (b) watch(+b.dataset.i); };
 function marks() {
   [...$('bar').children].forEach((b, i) => { b.classList.toggle('s', !!P.seen[i]); b.classList.toggle('c', i === si); });
-  document.querySelectorAll('.scb').forEach(b => { const i = +b.dataset.i, t = T(i).d; b.querySelector('.st').textContent = P.weak['s' + i] ? '✗' : P.seen[i] ? '✓' : `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`; });
+  document.querySelectorAll('.scb').forEach(b => { const i = +b.dataset.i, t = T(i).d; b.classList.toggle('c', i === si); b.querySelector('.st').textContent = P.weak['s' + i] ? '✗' : P.seen[i] ? '✓' : `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`; });
   window.SHOW?.refresh?.();
 }
 function stopClip() { if (clip) { clip = 0; au.pause(); au.src = src(si); au.currentTime = base; au.playbackRate = rate; } }
@@ -197,7 +202,7 @@ function one() {
 }
 round();
 setLang(P.lang);
-window.SHOW = {h, mix, P, save, mark, watch, tap, rhyme, zh, KJ, LINES, BANK, SC, tt, marks};
+window.SHOW = {rest: () => { if (playing) pause(); }, h, mix, P, save, mark, watch, tap, rhyme, zh, KJ, LINES, BANK, SC, tt, marks};
 go(P.at || 0, false); if (P.at) { $('resume').hidden = false; $('start').textContent = 'Start from the beginning'; }
 document.fonts?.ready.then(fit); tick();
 }

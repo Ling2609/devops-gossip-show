@@ -185,14 +185,17 @@ function refresh() { if (!$('p-topics').hidden) home(); const x = $('tprog'); if
 SHOW.refresh = refresh;
 const lang = () => { document.body.classList.toggle('zh', zh()); document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.lang === 'zh') === zh())); };
 SHOW.relang = () => { lang(); drawKj(); }; lang();
-const OLD = {episodes: 'topics', write: 'topics'};
+const OLD = {episodes: 'watch', write: 'topics', '': 'watch'};
 function tab(e) {
-  let k = location.hash.slice(1); k = OLD[k] || k; const id = k.startsWith('topic-') && k.slice(6), one = TOPICS.some(t => t.id === id);
-  if (!one && !$('p-' + k)?.classList.contains('tab') || k === 'topic') k = 'topics';
+  let k = location.hash.slice(1); k = OLD[k] || k; const was = document.querySelector('.tab:not([hidden])')?.id; const id = k.startsWith('topic-') && k.slice(6), one = TOPICS.some(t => t.id === id);
+  if (!one && !$('p-' + k)?.classList.contains('tab') || k === 'topic') k = 'watch';
   document.querySelectorAll('.tab').forEach(s => s.hidden = s.id !== (one ? 'p-topic' : 'p-' + k));
-  document.querySelectorAll('#tabs a').forEach(a => { const on = a.hash === '#' + (one ? 'topics' : k); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('#tabs a').forEach(a => { const on = a.hash === '#' + (one ? 'topics' : k); a.classList.toggle('on', on); if (on) { a.setAttribute('aria-current', 'page'); const t = $('tabs'); t.scrollLeft = a.offsetLeft - (t.clientWidth - a.offsetWidth) / 2; } else a.removeAttribute('aria-current'); });
   if (one) topic(id); refresh();
-  if (e) { const y = $('tabs').getBoundingClientRect().top; if (one || y < 0) $('tabs').scrollIntoView(); }
+  if (k !== 'watch') SHOW.rest();
+  /* the tabs stay at the top, so bring the new page up to them */
+  if (e && (one || was !== 'p-' + k)) { const y = document.querySelector('main').offsetTop; if (scrollY > y) scrollTo(0, y); }
 }
+SHOW.open = k => { if (location.hash !== '#' + k) location.hash = k; tab(1); if (k === 'watch') scrollTo(0, Math.min(scrollY, document.querySelector('main').offsetTop)); };
 addEventListener('hashchange', tab); tab();
 }
