@@ -7,10 +7,10 @@ const STORIES = [
   {t: "Auntie Ansible's inspection", s: 'Configuration management and monitoring', x: "Auntie presses the light switch ten times and it is still just on: [idempotence]. She says what the room must look like, never how to clean it: [declarative desired state]. Her only list is kept in Git: [version control]. Next door, the neighbour shouts the moment something looks wrong: [monitoring]. The quiet man writes down the time of everything, so later they know why: [logging]. And when three rooms slowly stop matching because people touched things by hand, she calls it by its name: [configuration drift]."}
 ];
 const ENGLISH = [
-  ['Nine workflow stages', 'Please Call Back, The Rumour Definitely Offended My Friend', 'Plan, Code, Build, Test, Release, Deploy, Operate, Monitor, Feedback'],
-  ['Version control benefits', "Tracy Really Can't Avoid Boyfriends", 'Tracking, Rollback, Collaboration, Audit trail, Branching'],
-  ['IaC benefits', 'Some Crazy Vendors Cause Scandals', 'Speed, Consistency, Version control, Collaboration, Scalability'],
-  ['Case study recipe', 'Find, Fix, Name, Link', 'Find the problem, Fix with a practice, Name a tool, Link it to this company']
+  ['Five benefits of IaC', 'Some Crazy Vendors Cause Scandals', 'Speed and automation, Consistency, Version control, Collaboration, Scalability'],
+  ['Five reasons to adopt DevOps', 'Funny Queens Raise Cute Sheep', 'Faster delivery, Quality, Risk reduced, Collaboration, Scalability'],
+  ['Four problems with manual configuration', "Don't Hire Sleepy Aunties", 'Drift, Human error, Slow provisioning, Audit trail missing'],
+  ['Three reasons infrastructure matters', 'All Cats Scratch', 'Automation, Consistency, Scalability']
 ];
 const PATTERNS = [
   {t: 'Define or explain what something is', in: [1, 2, 4, 5, 6, 7, 8, 9], ex: '"Define DevOps in your own words." (Tutorial 2)', how: ['One-sentence definition with the keywords', 'Say it again in your own words', 'One tool or example'], trap: 'Stopping after the definition. "Explain" needs the second and third steps.'},

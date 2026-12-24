@@ -1,6 +1,8 @@
 # DevOps: the gossip show (CT142-3-3)
 
-A voiced cartoon revision show: 31 short scenes, about 19 minutes, plus 口诀, question patterns, case practice and a quiz.
+A voiced cartoon revision show: 31 short scenes, about 19 minutes, plus 14 topic pages. Each topic goes from the story to a written answer: watch, remember, do, check, write.
+
+The memory lines are in English and Chinese. Use the switch under the player.
 
 Open `index.html` in Chrome or Edge. Keep the `audio` folder next to it: it holds the recorded voices.
 
@@ -11,8 +13,12 @@ Open `index.html` in Chrome or Edge. Keep the `audio` folder next to it: it hold
 | `cast.js` | The drawings of the characters and backgrounds |
 | `data.js` | Scenes, lines, boards, questions and voice timings |
 | `study.js` | Stories, question patterns, case practice, extra quiz questions |
-| `show.js` | The player and the study tools |
-| `audio/` | One recording per scene |
+| `exam.js` | Topics, questions, model answers, hands-on tasks, keyword pairs, practice papers |
+| `show.js` | The player and the memory lines |
+| `tools.js` | Topic pages, hands-on tasks, writing practice, practice papers |
+| `audio/` | One recording per scene. Files ending in `-zh` have the Chinese memory line |
 | `SCRIPT.md` | The full script as text |
 
 Voices are computer generated: Kokoro for English, and a Matcha-TTS model trained on the Baker dataset for Mandarin. That dataset is for non-commercial use.
+
+Marks and paper layouts are guesses for practice. They do not come from past papers.

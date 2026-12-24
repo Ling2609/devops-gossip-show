@@ -30,7 +30,7 @@ Ch 1–2 · Tutorials 1–3
 
 **Aina:** Shorter cycles, more frequent deployment. That's the definition we write.
 
-**Ah Ma:** 开发运维一家亲，周期缩短部署勤，协作自动天天进。
+**Ah Ma:** Dev and Ops share one shop. Short cycles, ship non-stop. Team up, automate, climb to the top. (开发运维一家亲，周期缩短部署勤，协作自动天天进。)
 
 **Aina:** Ah Ma! You knew about this too?
 
@@ -78,7 +78,7 @@ Question: Your project has fixed, clear requirements that will not change. Who s
 
 **Aina:** Infrastructure, Terraform. Configuration, Ansible. Monitoring, Prometheus and Grafana.
 
-**Ah Ma:** 协作自动，监控反馈，客户最大。
+**Ah Ma:** Cool Aunties Make Fried Chicken. (协作自动，监控反馈，客户最大。)
 
 Question: The question says "list THREE practices". Which answer is safest? Answer: Version control with Git, containerisation with Docker, IaC with Terraform. Practices need a tool. Collaboration, automation and feedback are principles.
 
@@ -102,7 +102,7 @@ Question: The question says "list THREE practices". Which answer is safest? Answ
 
 **Mei:** That one line is worth memorising.
 
-**Ah Ma:** 集成天天合，交付等人批，部署自动飞。
+**Ah Ma:** CI: merge it and test it. Delivery: the boss must bless it. Deployment: nobody needs to press it. (集成天天合，交付等人批，部署自动飞。)
 
 Question: Every change that passes the tests goes live with no human step. Who is it? Answer: Continuous Deployment. No human gate means Deployment. Delivery waits for approval.
 
@@ -122,7 +122,7 @@ Question: Every change that passes the tests goes live with no human step. Who i
 
 **Aina:** P, C, B, T, R, D, O, M, F. Wait, that actually works!
 
-**Ah Ma:** 计码建测发，部运监回家。
+**Ah Ma:** Please Call Back. The Rumour Definitely Offended My Friend. (计码建测发，部运监回家。)
 
 **Aina:** And feedback goes home, back to Plan. Ah Ma is a genius.
 
@@ -170,7 +170,7 @@ Ch 3 · Tutorials 4 and 10
 
 **Aina:** Tracking, rollback, collaboration, audit, branching. Poor Tracy.
 
-**Ah Ma:** 记得住，退得回，大家改，查得到，开分支。
+**Ah Ma:** Aiyo. Tracy really can't avoid boyfriends. (记得住，退得回，大家改，查得到，开分支。)
 
 Question: "Who changed this line, and why?" Which benefit answers that? Answer: Audit trail. The audit trail shows who changed what and why, through commit messages.
 
@@ -236,7 +236,7 @@ Question: Pull requests belong to... Answer: GitHub. Git is used for branches. G
 
 **Aina:** And git revert is publicly taking it back.
 
-**Ah Ma:** 先加，再存，最后推。只存不推，没人知。
+**Ah Ma:** Add packs it. Commit keeps it. Push sends it. Pull brings it back. (先加，再存，最后推。只存不推，没人知。)
 
 Question: Which command creates a NEW local repository? Answer: git init. init is new. clone copies an existing one. This is a review question in the Chapter 3 slides.
 
@@ -258,7 +258,7 @@ Question: Which command creates a NEW local repository? Answer: git init. init i
 
 **Aina:** GitLab flow adds branches for environments, like staging and production. And feature branch is the general idea.
 
-**Ah Ma:** 主、开、功、发、急，五间房间各管各的。
+**Ah Ma:** My Dog Found Rotten Ham. (主、开、功、发、急，五间房间各管各的。)
 
 Question: One long-lived main branch, a pull request, tests and review, then deploy. Which strategy? Answer: GitHub flow. Git flow keeps main AND develop as long-lived branches.
 
@@ -274,7 +274,7 @@ Question: One long-lived main branch, a pull request, tests and review, then dep
 
 **Mei:** And you can't rewrite a story other people already heard. So never rebase a shared branch.
 
-**Ah Ma:** 合并留历史，变基改历史，大家的枝不要动。
+**Ah Ma:** Merge keeps the story. Rebase edits the story. Never edit a story others have read. (合并留历史，变基改历史，大家的枝不要动。)
 
 Question: Where must you never rebase? Answer: Shared branches such as main and develop. Rebase rewrites commit hashes, so it breaks the history other people already have.
 
@@ -298,7 +298,7 @@ Ch 4 · Tutorials 5–7 and 11
 
 **Build robot:** I can repeat any build. You can trace the changes. And you hear bad news sooner.
 
-**Ah Ma:** 一致、省时、质量好；能重现、能追踪、反馈早。
+**Ah Ma:** Cats Eat Quickly. Rats Take Food. (一致、省时、质量好；能重现、能追踪、反馈早。)
 
 Question: "Builds can be recreated reliably." Which benefit is it? Answer: Reproducibility. Traceability is about tracking changes between builds.
 
@@ -322,7 +322,7 @@ Question: "Builds can be recreated reliably." Which benefit is it? Answer: Repro
 
 **Aina:** And that's how it fixes, works on my machine.
 
-**Ah Ma:** 虚拟机带整间屋，容器只带一个箱。屋重墙厚，箱轻墙薄。
+**Ah Ma:** A VM carries the whole house. A container carries one box. Thick walls, slow to start. Thin walls, quick to start. (虚拟机带整间屋，容器只带一个箱。屋重墙厚，箱轻墙薄。)
 
 Question: What do containers share that VMs do not? Answer: The host OS kernel. Each VM runs its own guest OS. Containers share the host kernel.
 
@@ -346,7 +346,7 @@ Question: What do containers share that VMs do not? Answer: The host OS kernel. 
 
 **Mei:** Trap two. Expose just talks about the port. Dash p actually opens the door.
 
-**Ah Ma:** 建好推上去，拉下来就跑。
+**Ah Ma:** Build it, push it. Pull it, run it. (建好推上去，拉下来就跑。)
 
 Question: You delete the MySQL container. What keeps the data? Answer: A volume. A volume stores data outside the container's life cycle.
 
@@ -386,7 +386,7 @@ Question: What marks a multistage Dockerfile? Answer: More than one FROM. Each F
 
 **Mei:** And the toolchain from class. GitHub, GitHub Actions, Docker, Docker Hub, Kubernetes, then Prometheus and Grafana.
 
-**Ah Ma:** 交、触、建、测、查、包。存好，彩排，上台，看。
+**Ah Ma:** Crazy Tigers Bite Ten Chicken Pies. Store it, rehearse it. Release it, watch it. (交、触、建、测、查、包。存好，彩排，上台，看。)
 
 Question: The image passed testing. What goes to production? Answer: The exact same image. A rebuild may pull in different dependencies, so production would run something nobody tested.
 
@@ -426,7 +426,7 @@ Ch 5 · Tutorial 8
 
 **Mei:** And why it matters. Automation, consistency, scalability. Those three are from class.
 
-**Ah Ma:** 算、存、网、护，四根柱子撑起屋。
+**Ah Ma:** Cats Sleep Near Sofas. Four things, one house. (算、存、网、护，四根柱子撑起屋。)
 
 **Aina:** Four pillars holding up the house. Cute.
 
@@ -446,7 +446,7 @@ Question: Load balancers, firewalls and DNS belong to... Answer: Networking. Net
 
 **Cloud:** CloudWatch watches everyone. And ElastiCache remembers, so you don't have to ask the database twice.
 
-**Ah Ma:** 跑、记、装、看、快，云上五兄弟。
+**Ah Ma:** EC2 executes. RDS records. S3 stores. CloudWatch watches. ElastiCache is express. (跑、记、装、看、快，云上五兄弟。)
 
 Question: Where do QuickFood's food photos go? Answer: Amazon S3. S3 is object storage: images, videos and static files.
 
@@ -470,7 +470,7 @@ Question: Where do QuickFood's food photos go? Answer: Amazon S3. S3 is object s
 
 **Terraform:** Init, I get ready. Plan, I tell you what I am about to do. Apply, I do it.
 
-**Ah Ma:** 先准备，再预览，后动手。
+**Ah Ma:** Ready. Steady. Go! (先准备，再预览，后动手。)
 
 Question: Which command shows the changes WITHOUT making them? Answer: terraform plan. Plan is the preview. Apply creates the real infrastructure.
 
@@ -514,7 +514,7 @@ Tutorial 9
 
 **Mei:** Ansible is agentless. She turns up over S S H. Puppet and Chef leave an agent living on the server.
 
-**Ah Ma:** 做几次都一样，只讲结果不讲怎样，存进仓库有本账。
+**Ah Ma:** Same switch, same light. Say what, not how. Save it in Git. (做几次都一样，只讲结果不讲怎样，存进仓库有本账。)
 
 Question: You run the same playbook 100 times and the server ends up the same. What is this? Answer: Idempotence. Idempotence: the same configuration always gives the same end state.
 
@@ -544,7 +544,7 @@ Question: You run the same playbook 100 times and the server ends up the same. W
 
 **Auntie Ansible:** One desired state for everybody. I find the drift, I fix it, and I leave Server A alone.
 
-**Ah Ma:** 找不同，点名字，讲后果，一份标准管大家。
+**Ah Ma:** Spot it. Name it. Say who suffers. Set one standard. (找不同，点名字，讲后果，一份标准管大家。)
 
 Question: Server C runs app 1.8 while A and B run 2.0. What do you write next? Answer: The impact: some users get old logic and bookings may fail. Name the inconsistency, name the server, then give an impact the user can feel.
 
@@ -566,7 +566,7 @@ Question: Server C runs app 1.8 while A and B run 2.0. What do you write next? A
 
 **Monitoring:** Network. Are they even talking to each other?
 
-**Ah Ma:** 监控喊出事，日志讲故事。
+**Ah Ma:** Monitors cry. Logs say why. (监控喊出事，日志讲故事。)
 
 **Aina:** That one I will never forget.
 
@@ -590,7 +590,7 @@ Question: The error rate jumped and an alert fired. Now you need the reason. Whe
 
 **Aina:** And DevOps prefers structured, because tools can filter and query it by field. Fast.
 
-**Ah Ma:** 错、访、审、系、网，五张字条五个样。
+**Ah Ma:** Auntie Always Asks Silly Neighbours. (错、访、审、系、网，五张字条五个样。)
 
 Question: {"userId":"admin001","action":"UPDATE_PRODUCT_PRICE"} What type is it? Answer: Structured, audit log. It records who did a sensitive action. That is an audit log, in JSON.
 
@@ -620,7 +620,7 @@ Tutorials 3, 8, 10 and 11
 
 **Mei:** Different versions, containers. Peak hours, auto-scaling. Hard to find errors, monitoring and logging.
 
-**Ah Ma:** 找错、开药、点名、对症，看病一样简单。
+**Ah Ma:** Find it. Fix it. Name it. Link it. (找错、开药、点名、对症，看病一样简单。)
 
 Question: "Use Docker." What is missing from this case study answer? Answer: How it solves this company's problem. Find, fix, name, LINK. Tie the tool back to the problem in the case.
 
@@ -664,7 +664,7 @@ Question: Why is Kubernetes right for QuickFood in particular? Answer: It scales
 
 **Mei:** GitHub flow has no branch to stabilise a release. Trunk-based development needs mature testing and feature flags, and they don't have that yet.
 
-**Ah Ma:** 旧标开枝，修好进主，贴标上线，合回开发。
+**Ah Ma:** Branch from the old tag. Fix it, send it to main. Tag it and ship it. Bring it back home. (旧标开枝，修好进主，贴标上线，合回开发。)
 
 Question: After the hotfix goes live, what do people forget? Answer: Merge it back into develop and the release branch. Without the merge back, version 2.4.0 would bring the bug back.
 
@@ -686,7 +686,7 @@ Question: After the hotfix goes live, what do people forget? Answer: Merge it ba
 
 **Mei:** No! That's the trap. The image rolls back. The database does not. So back it up first.
 
-**Ah Ma:** 多开几个有人分，每个版本贴标签，有病要查，坏了换旧的。
+**Ah Ma:** More copies share the load. Every version wears a tag. Check who is sick. Broken? Bring the old one back. (多开几个有人分，每个版本贴标签，有病要查，坏了换旧的。)
 
 Question: You roll back the backend image. What does NOT roll back with it? Answer: The data in the MySQL volume. Only the image version changes. Database changes need backups and backward-compatible migrations.
 
@@ -704,4 +704,4 @@ Question: You roll back the backend image. What does NOT roll back with it? Answ
 
 **Aina:** And if you panic, just remember the gossip.
 
-**Ah Ma:** 加油，好好考！
+**Ah Ma:** Good luck! Ah Ma is proud of you already. (加油，好好考！)
