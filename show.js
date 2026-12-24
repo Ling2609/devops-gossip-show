@@ -8,7 +8,7 @@ try { P = {...P, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch (e) 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
 const zh = () => P.lang === 'zh', T = i => zh() && TIMES_ZH[i] || TIMES[i], src = i => `audio/${String(i + 1).padStart(2, '0')}${zh() && TIMES_ZH[i] ? '-zh' : ''}.mp3`;
 const say = b => zh() && b.zh || b;
-const mark = (id, ok) => { if (ok) { P.ok[id] = 1; delete P.weak[id]; } else { P.weak[id] = 1; delete P.ok[id]; } save(); marks(); };
+const mark = (id, ok) => { if (ok) { P.ok[id] = 1; delete P.weak[id]; } else { P.weak[id] = 1; delete P.ok[id]; } save(); marks(); window.SHOW?.react?.(ok ? 'yes' : 'no'); };
 const wide = () => $('stage').clientWidth || Math.min(innerWidth - 32, 1040);
 const mix = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 const bold = (s, f) => h(s).replace(/\*\*(.+?)\*\*/g, f);
@@ -143,10 +143,10 @@ function marks() {
   document.querySelectorAll('.scb').forEach(b => { const i = +b.dataset.i, t = T(i).d; b.classList.toggle('c', i === si); b.querySelector('.st').textContent = P.weak['s' + i] ? '✗' : P.seen[i] ? '✓' : `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`; });
   window.SHOW?.refresh?.();
 }
-function stopClip() { if (clip) { clip = 0; au.pause(); au.src = src(si); au.currentTime = base; au.playbackRate = rate; } }
+function stopClip() { $('ahma').classList.remove('talk'); if (clip) { clip = 0; au.pause(); au.src = src(si); au.currentTime = base; au.playbackRate = rate; } }
 const rhyme = (r, k) => { const b = say(r), cn = zh(); return `<div class="env ${cn ? 'cn' : ''}${b.i.every(x => x[0].length < (cn ? 3 : 11)) && b.i.length > 3 ? ' two' : ''}"><div class="top"><h3>${h(b.t)}</h3>${k == null ? '' : `<button data-k="${k}">Listen</button>`}</div>${b.i.map(x => `<button class="p"><i${cn ? ' lang="zh"' : ''}>${h(x[0])}</i><span>${h(x[1])}</span></button>`).join('')}</div>`; };
 const KJ = SC.flatMap((s, i) => s.boards.filter(b => b.k === 'kj').map(b => ({b, sc: i, l: s.lines.findIndex(l => l.w === 'N')})));
-function hear(k) { stopClip(); if (playing) pause(); base = now(); k = KJ[k]; const t = T(k.sc); timer = false; au.src = src(k.sc); au.currentTime = Math.max(0, t.s[k.l] - .05); au.playbackRate = 1; clip = t.e[k.l] + .12; au.play().catch(() => { clip = 0; }); }
+function hear(k) { stopClip(); if (playing) pause(); base = now(); k = KJ[k]; const t = T(k.sc); timer = false; au.src = src(k.sc); au.currentTime = Math.max(0, t.s[k.l] - .05); au.playbackRate = 1; clip = t.e[k.l] + .12; $('ahma').classList.add('talk'); au.play().catch(() => { clip = 0; }); }
 const tap = e => { const p = e.target.closest('.p'), b = e.target.closest('[data-k]'); if (p) p.classList.toggle('show'); if (b) hear(+b.dataset.k); };
 $('kjs').onclick = tap;
 function setLang(v) {
@@ -177,25 +177,26 @@ function openCase(i) {
   $('case').innerHTML = `<p class="sub">${h(c.tag)}. <b id="cn">0 of ${need} problems found</b></p>` + c.p.map((x, j) => `<button class="sent" data-j="${j}">${h(x[0])}</button>`).join('') + '<div id="cend"></div>';
   $('case').onclick = e => {
     const b = e.target.closest('.sent'); if (!b || b.disabled) return; b.disabled = true; const r = c.p[+b.dataset.j][1];
-    if (!r) { b.classList.add('meh'); b.append(' (No problem here.)'); return; }
+    if (!r) { b.classList.add('meh'); window.SHOW.react?.('no'); b.append(' (No problem here.)'); return; }
     b.classList.add('ok'); got++; $('cn').textContent = `${got} of ${need} problems found`;
     b.insertAdjacentHTML('afterend', `<div class="ans">${['Problem', 'Fix', 'Tool', 'Link'].map((k, q) => `<div><b>${k}</b>${h(r[q])}</div>`).join('')}</div>`);
-    if (got === need) $('cend').innerHTML = '<p class="note">All found. Now close this page and write the answer from memory: one short paragraph for each problem, in the order find, fix, name, link.</p>';
+    if (got === need) window.SHOW.react?.('win'); if (got === need) $('cend').innerHTML = '<p class="note">All found. Now close this page and write the answer from memory: one short paragraph for each problem, in the order find, fix, name, link.</p>';
   };
 }
 $('cpick').onclick = e => e.target.dataset.c && openCase(+e.target.dataset.c); openCase(0);
 const BANK = [...SC.map((s, i) => s.quiz && {id: 's' + i, q: h(s.quiz.q), o: s.quiz.o.map((x, j) => [x, j === s.quiz.a]), f: s.quiz.f, i}).filter(Boolean), ...EXTRA.map((x, i) => ({id: 'x' + i, q: x[0], o: x[1].map((y, j) => [y, !j]), f: x[2]})), ...MORE.map((x, i) => ({id: 't' + i, q: h(x[1]), o: x[2].map((y, j) => [y, !j]), f: x[3]}))];
-let set, qi, sc;
-function round() { const m = mix(BANK); set = [...m.filter(q => P.weak[q.id]), ...m.filter(q => !P.weak[q.id] && !P.ok[q.id]), ...m.filter(q => P.ok[q.id])].slice(0, 10); qi = sc = 0; one(); }
+let set, qi, sc, res = [];
+function round() { const m = mix(BANK); set = [...m.filter(q => P.weak[q.id]), ...m.filter(q => !P.weak[q.id] && !P.ok[q.id]), ...m.filter(q => P.ok[q.id])].slice(0, 10); qi = sc = 0; res = []; one(); }
 function one() {
   const Z = $('qz');
-  if (qi >= set.length) { Z.innerHTML = `<p class="q">${sc} out of ${set.length}. ${sc === set.length ? 'Ah Ma is proud.' : 'The ones you missed will come back first.'}</p><button class="main">Another ten</button>`; Z.querySelector('button').onclick = round; return; }
+  if (qi >= set.length) { if (sc === set.length) LIFE.party(); Z.innerHTML = `<p class="q">${sc} out of ${set.length}. ${sc === set.length ? 'Ah Ma is proud.' : 'The ones you missed will come back first.'}</p><button class="main">Another ten</button>`; Z.querySelector('button').onclick = round; return; }
   const q = set[qi], o = mix(q.o);
-  Z.innerHTML = `<p class="sub">Question ${qi + 1} of ${set.length}, ${sc} right so far</p><p class="q">${q.q}</p><div class="o">${o.map(x => `<button>${h(x[0])}</button>`).join('')}</div><div class="fb"></div>`;
+  const ep = q.i != null ? SC[q.i].ep.n : 1 + qi % 6;
+  Z.innerHTML = `<div class="qs"><svg class="bk" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${BACK[ep]}</svg><div class="who talk"><svg viewBox="0 0 200 270" aria-hidden="true">${CAST[qi % 2 ? 'A' : 'M']()}</svg></div><div class="say"><p class="q">${q.q}</p></div></div><p class="dots" role="img" aria-label="Question ${qi + 1} of ${set.length}, ${sc} right so far">${set.map((_, k) => `<span class="${k < qi ? (res[k] ? 'y' : 'n') : k === qi ? 'c' : ''}">${k + 1}</span>`).join('')}</p><div class="o">${o.map(x => `<button>${h(x[0])}</button>`).join('')}</div><div class="fb"></div>`;
   const bs = [...Z.querySelectorAll('.o button')];
   bs.forEach((b, i) => b.onclick = () => {
     const ok = o[i][1]; bs.forEach((y, j) => { y.disabled = true; if (o[j][1]) y.className = 'yes'; else if (i === j) y.className = 'no'; });
-    if (ok) sc++; mark(q.id, ok);
+    if (ok) sc++; res[qi] = ok; mark(q.id, ok); Z.querySelector('.who').className = 'who talk ' + (ok ? 'm-happy yay' : 'm-sad'); Z.querySelector('.dots').children[qi].className = ok ? 'y' : 'n';
     Z.querySelector('.fb').innerHTML = `<p><b>${ok ? 'Correct.' : 'Not quite.'}</b> ${h(q.f)}</p><div class="row"><button class="main nx">Next</button>${!ok && q.i != null ? '<button class="w">Watch that scene</button>' : ''}</div>`;
     Z.querySelector('.nx').onclick = () => { qi++; one(); }; const w = Z.querySelector('.w'); if (w) w.onclick = () => watch(q.i);
   });

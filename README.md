@@ -2,6 +2,8 @@
 
 A voiced cartoon revision show: 31 short scenes, about 19 minutes, plus 14 topic pages. Each topic goes from the story to a written answer: watch, remember, do, check, write.
 
+It opens on Gossip Street. Every window is a topic, and its light comes on when you finish it. Tap the people to hear a fact worth marks. The notebook under the street saves what they say.
+
 The memory lines are in English and Chinese. Use the switch at the top of the page. The button beside it changes between light and dark.
 
 Open `index.html` in Chrome or Edge. Keep the `audio` folder next to it: it holds the recorded voices.
@@ -16,6 +18,7 @@ Open `index.html` in Chrome or Edge. Keep the `audio` folder next to it: it hold
 | `exam.js` | Topics, questions, model answers, hands-on tasks, keyword pairs, practice papers |
 | `show.js` | The player and the memory lines |
 | `tools.js` | Topic pages, hands-on tasks, writing practice, practice papers |
+| `street.js` | Gossip Street, the secrets, the notebook, reactions and dragging |
 | `audio/` | One recording per scene. Files ending in `-zh` have the Chinese memory line |
 | `SCRIPT.md` | The full script as text |
 

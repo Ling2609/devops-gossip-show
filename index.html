@@ -10,7 +10,7 @@
 <header><h1>DevOps: the gossip show</h1><p id="len"></p><div id="top"><span class="seg" role="group" aria-label="Language of the memory lines"><span>Memory lines</span><button data-lang="en">English</button><button data-lang="zh" lang="zh">中文</button></span><button id="theme">Light mode</button></div></header>
 <main>
 <nav id="tabs" class="scroll" aria-label="Pages">
-  <a href="#watch">Watch</a><a href="#topics">Topics</a><a href="#memory">Memory lines</a><a href="#pairs">Keyword pairs</a><a href="#patterns">Question patterns</a><a href="#cases">Case practice</a><a href="#paper">Practice papers</a><a href="#quiz">Quick quiz</a>
+  <a href="#topics">Topics</a><a href="#watch">Watch</a><a href="#memory">Memory lines</a><a href="#pairs">Keyword pairs</a><a href="#patterns">Question patterns</a><a href="#cases">Case practice</a><a href="#paper">Practice papers</a><a href="#quiz">Quick quiz</a>
 </nav>
 <section class="tab" id="p-watch">
 <section id="player" aria-label="The show">
@@ -34,10 +34,10 @@
   <div id="bar" aria-label="Scenes"></div>
 </section>
 <h2>All 31 scenes</h2><p class="sub">Watch in any order. A tick means you finished the scene. A cross means you missed its question.</p><div id="sclist" class="eps"></div></section>
-<section class="tab" id="p-topics" hidden><h2>14 topics, one page each</h2><p class="sub">Each page takes you from the story to a full written answer: watch, remember, do, check, write.</p><p id="nextup"></p><div id="eps" class="eps"></div></section>
+<section class="tab" id="p-topics" hidden><div id="eps" class="scenery"></div><h2>Your gossip notebook</h2><p class="sub"><b id="nbn"></b>. Read this list the night before the exam.</p><div id="nb"></div></section>
 <section class="tab" id="p-topic" hidden></section>
-<section class="tab" id="p-memory" hidden><h2>Memory lines: say it once, remember the list</h2><p class="sub">Tap a line to see what it stands for. Tap Listen to hear Ah Ma say it.</p>
-  <div class="row"><button id="hideall" aria-pressed="false">Hide the meanings</button><span class="seg" role="group" aria-label="Language of the memory lines"><button data-lang="en">English</button><button data-lang="zh" lang="zh">中文</button></span></div><div id="kjs"></div>
+<section class="tab" id="p-memory" hidden><div class="ama"><div class="who" id="ahma" aria-hidden="true"></div><div class="say"><h2>Say it once, remember the list</h2><p>Guess what each line stands for, then tap it to check. Tap Listen and I will say it with you.</p></div></div>
+  <div class="row"><button id="hideall" aria-pressed="true">Show the meanings</button><span class="seg" role="group" aria-label="Language of the memory lines"><button data-lang="en">English</button><button data-lang="zh" lang="zh">中文</button></span></div><div id="kjs" class="hid"></div>
   <h2>Four more sentences</h2><p class="sub">The first letter of each word gives you the keyword.</p><div id="eng"></div>
   <h2>Stories with the keywords inside</h2><p class="sub">Read a story once. Then hide the keywords and fill them in from memory. Tap a gap to check it.</p>
   <div class="row"><button id="gaps" aria-pressed="false">Hide the keywords</button></div><div id="stories"></div>
@@ -57,6 +57,7 @@
 <section class="tab" id="p-paper" hidden><h2>Practice papers</h2><p class="sub">Four questions in each paper: three topics and one case study. The layout and the marks are my guess, because no past papers are in the project. Your answers are saved in this browser.</p><div class="row" id="ppick"></div><div id="pp"></div></section>
 <section class="tab" id="p-quiz" hidden><h2>Ten quick questions</h2><p class="sub">Questions you missed before come first.</p><div id="qz"></div></section>
 </main>
+<div id="pop" aria-hidden="true"></div>
 <footer>Voices are computer generated. Episode 5 is based on Tutorial 9, because there are no Chapter 6 slides in the project.</footer>
-<script src="cast.js"></script><script src="data.js"></script><script src="study.js"></script><script src="exam.js"></script><script src="show.js"></script><script src="tools.js"></script>
+<script src="cast.js"></script><script src="data.js"></script><script src="study.js"></script><script src="exam.js"></script><script src="show.js"></script><script src="street.js"></script><script src="tools.js"></script>
 </body></html>

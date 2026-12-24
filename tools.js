@@ -11,15 +11,13 @@ const progress = id => { const q = checks(id), p = PLAYS[id], w = writes(id); re
 
 /* ---------- topics ---------- */
 function home() {
-  $('eps').innerHTML = EPISODES.map(e => `<div style="--c:${COLOURS[e.n]}"><h3>${h(e.t)}</h3><small>Episode ${e.n}</small>${TOPICS.filter(t => t.ep === e.n).map(t => { const p = progress(t.id); return `<a href="#topic-${t.id}"><span>${h(t.t)}</span><span class="st">${p.done === p.all ? 'Done' : p.done + ' of ' + p.all}</span><i style="width:${p.done / p.all * 100}%"></i></a>`; }).join('')}</div>`).join('');
   const missed = TOPICS.find(t => checks(t.id).some(q => P.weak[q.id])), next = missed || TOPICS.find(t => progress(t.id).done < progress(t.id).all);
-  $('nextup').innerHTML = next ? `<a class="btn" href="#topic-${next.id}">${missed ? 'Fix your mistakes' : Object.keys(P.ok).length ? 'Continue' : 'Start'}: ${h(next.t)}</a>` : 'You finished every topic. Try a practice paper.';
+  LIFE.street(progress, `<p id="nextup">${next ? `<a class="btn" href="#topic-${next.id}">${missed ? 'Fix your mistakes' : Object.keys(P.ok).length ? 'Continue' : 'Start'}: ${h(next.t)}</a>` : 'You finished every topic. Try a practice paper.'}</p>`);
 }
-const COLOURS = {1: '#b83a4c', 2: '#5a3cc4', 3: '#0b7274', 4: '#1f62ab', 5: '#4a2167', 6: '#b34a16'};
 let cur = null;
 function topic(id) {
   const n = TOPICS.findIndex(t => t.id === id), t = TOPICS[n], box = $('p-topic'), next = TOPICS[n + 1]; cur = id;
-  box.innerHTML = `<p><a href="#topics">All topics</a></p><h2 class="tt1">${h(t.t)}</h2><p class="sub" id="tprog"></p>`;
+  box.innerHTML = `<p><a href="#topics">Back to the street</a></p>${LIFE.hero(t, t.t)}`;
   let s = 0; const add = (title, sub, ...kids) => { const d = el(`<h3 class="step"><b>${++s}</b>${title}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}`, 'sec'); d.append(...kids); box.append(d); };
   add('Watch', '', el(t.sc.map(i => `<button class="scb" data-i="${i}"><span>${h(SC[i].t)}</span><span class="st"></span></button>`).join(''), 'watch'));
   const ks = KJ.map((k, i) => [k, i]).filter(x => t.sc.includes(x[0].sc)); const kbox = el('', 'kbox hid'); kbox.id = 'tkj';
@@ -49,7 +47,7 @@ function quiz(id) {
 function play(p, key) {
   const d = el('', 'play'); d.innerHTML = `<h4>${h(p.t)}</h4><p>${h(p.d)}</p><div class="pb"></div>`;
   const b = d.querySelector('.pb'), start = () => GAMES[p.k](b, p, finish);
-  const finish = (msg, clean) => { if (clean) { P.play[key] = 1; save(); refresh(); } const r = el(`<p>${msg}</p><button>Do it again</button>`, 'done'); r.setAttribute('role', 'status'); r.querySelector('button').onclick = start; b.append(r); };
+  const finish = (msg, clean) => { if (clean) { P.play[key] = 1; save(); refresh(); LIFE.react('win'); } const r = el(`<p>${msg}</p><button>Do it again</button>`, 'done'); r.setAttribute('role', 'status'); r.querySelector('button').onclick = start; b.append(r); };
   start(); return d;
 }
 const GAMES = {
@@ -58,10 +56,11 @@ const GAMES = {
     const step = () => {
       if (n >= q.length) { b.innerHTML = ''; if (wrong.length) b.append(el(`<p>Look at these again:</p>${wrong.map(x => `<p><b>${h(p.b[x[1]])}</b>: ${h(x[0])}</p>`).join('')}`, 'miss')); return end(wrong.length ? `${q.length - wrong.length} of ${q.length} right. Get them all to finish this task.` : `All ${q.length} right.`, !wrong.length); }
       const x = q[n]; b.innerHTML = `<p class="cnt">${n + 1} of ${q.length}</p><p class="item">${h(x[0])}</p><div class="bins">${p.b.map((y, i) => `<button data-b="${i}">${h(y)}</button>`).join('')}</div>`;
+      LIFE.drag(b.querySelector('.item'), b.querySelector('.bins'));
       b.querySelector('.bins').onclick = e => {
         const t = e.target.closest('button'); if (!t || t.disabled) return; const ok = +t.dataset.b === x[1];
         b.querySelectorAll('.bins button').forEach((y, i) => { y.disabled = true; if (i === x[1]) y.classList.add('yes'); else if (y === t) y.classList.add('no'); });
-        if (!ok) wrong.push(x); n++; b.append(el(`<p role="status"><b>${ok ? 'Yes.' : `No, this is ${h(p.b[x[1]])}.`}</b></p><button class="main nx">${n < q.length ? 'Next' : 'See the result'}</button>`, 'after')); const g = b.querySelector('.nx'); g.onclick = step; g.focus({preventScroll: true});
+        b.querySelector('.item').classList.add(ok ? 'in' : 'out'); if (!ok) { wrong.push(x); LIFE.react('no'); } n++; b.append(el(`<p role="status"><b>${ok ? 'Yes.' : `No, this is ${h(p.b[x[1]])}.`}</b></p><button class="main nx">${n < q.length ? 'Next' : 'See the result'}</button>`, 'after')); const g = b.querySelector('.nx'); g.onclick = step; g.focus({preventScroll: true});
       };
     }; step();
   },
@@ -77,13 +76,14 @@ const GAMES = {
   },
   type(b, p, end) {
     let n = 0, helped = 0, at = 0; const id = 'cmd' + Math.random().toString(36).slice(2, 7);
-    b.innerHTML = `<div class="areas">${p.areas.map(x => `<div>${h(x)}</div>`).join('')}</div><div class="term"><div class="log"></div><p class="goal"></p><form><label for="${id}">$</label><input id="${id}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the command"><button class="main">Run</button></form><p class="hint" role="status"></p></div><div class="row"><button class="show">Show me the command</button></div>`;
+    b.innerHTML = `<div class="walk"><div class="who talk">${LIFE.svg(p.areas.includes('GitHub') ? 'git' : 'docker')}</div></div><div class="areas">${p.areas.map(x => `<div>${h(x)}</div>`).join('')}</div><div class="term"><div class="log"></div><p class="goal"></p><form><label for="${id}">$</label><input id="${id}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type the command"><button class="main">Run</button></form><p class="hint" role="status"></p></div><div class="row"><button class="show">Show me the command</button></div>`;
     const f = b.querySelector('form'), i = b.querySelector('input'), hint = b.querySelector('.hint'), log = b.querySelector('.log');
-    const paint = () => { b.querySelectorAll('.areas div').forEach((x, k) => x.classList.toggle('on', k === at)); b.querySelector('.goal').textContent = `${n + 1} of ${p.s.length}. ${p.s[n][0]}`; };
+    const move = () => b.querySelector('.walk').style.setProperty('--at', (at + .5) / p.areas.length);
+    const paint = () => { b.querySelectorAll('.areas div').forEach((x, k) => x.classList.toggle('on', k === at)); move(); b.querySelector('.goal').textContent = `${n + 1} of ${p.s.length}. ${p.s[n][0]}`; };
     f.onsubmit = e => {
       e.preventDefault(); const v = i.value.trim().replace(/^\$\s*/, '').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' '), s = p.s[n]; if (!v) return;
       if (s[1].test(v)) { log.append(Object.assign(document.createElement('p'), {textContent: '$ ' + v})); at = s[3]; n++; i.value = ''; hint.textContent = '';
-        if (n === p.s.length) { b.querySelectorAll('.areas div').forEach((x, k) => x.classList.toggle('on', k === at)); f.remove(); b.querySelector('.goal').remove(); b.querySelector('.show').parentNode.remove(); hint.remove(); end((p.end ? p.end + ' ' : '') + (helped ? `You looked ${helped} ${helped > 1 ? 'times' : 'time'}. Do it once without help to finish this task.` : 'Every command from memory. Well done.'), !helped); } else paint(); }
+        if (n === p.s.length) { b.querySelectorAll('.areas div').forEach((x, k) => x.classList.toggle('on', k === at)); move(); f.remove(); b.querySelector('.goal').remove(); b.querySelector('.show').parentNode.remove(); hint.remove(); end((p.end ? p.end + ' ' : '') + (helped ? `You looked ${helped} ${helped > 1 ? 'times' : 'time'}. Do it once without help to finish this task.` : 'Every command from memory. Well done.'), !helped); } else paint(); }
       else { const a = s[2].split(' '), w = v.split(' '); hint.textContent = w[0] !== a[0] ? `Start with ${a[0]}.` : a[1] && w[1] !== a[1] && !/checkout|switch|image|container/.test(w[1] || '') ? `${w[0]} is right. Check the word after it.` : 'Close. Check the options, the names and the order.'; }
     };
     b.querySelector('.show').onclick = () => { helped++; hint.textContent = p.s[n][2]; i.focus({preventScroll: true}); };
@@ -126,7 +126,7 @@ function buddy() {
     const t = e.target.closest('button'); if (!t || t.disabled) return;
     if (t.dataset.l) { b.querySelectorAll('[data-l]').forEach(x => x.setAttribute('aria-pressed', x === t)); a = t; return; }
     if (!a) { hint.textContent = 'Choose a word on the left first.'; return; }
-    if (t.dataset.r === a.dataset.l) { for (const x of [a, t]) { x.disabled = true; x.classList.add('yes'); } a.setAttribute('aria-pressed', false); a = null; got++; hint.textContent = got < 6 ? `${got} of 6 matched` : ''; if (got === 6) { hint.innerHTML = `${slips ? `All matched, with ${slips} wrong ${slips > 1 ? 'tries' : 'try'}.` : 'All matched, no mistakes.'} <button class="main">Another six</button>`; hint.querySelector('button').onclick = buddy; } }
+    if (t.dataset.r === a.dataset.l) { for (const x of [a, t]) { x.disabled = true; x.classList.add('yes'); } a.setAttribute('aria-pressed', false); a = null; got++; hint.textContent = got < 6 ? `${got} of 6 matched` : ''; if (got === 6) { LIFE.react('win'); hint.innerHTML = `${slips ? `All matched, with ${slips} wrong ${slips > 1 ? 'tries' : 'try'}.` : 'All matched, no mistakes.'} <button class="main">Another six</button>`; hint.querySelector('button').onclick = buddy; } }
     else { slips++; hint.textContent = 'They are not partners. Try again.'; t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); }
   };
 }
@@ -182,13 +182,13 @@ new MutationObserver(label).observe(root, {attributeFilter: ['data-theme']}); sy
 
 /* ---------- routes ---------- */
 function refresh() { if (!$('p-topics').hidden) home(); const x = $('tprog'); if (x && cur) { const p = progress(cur); x.textContent = `${p.done} of ${p.all} done: questions right, tasks finished and answers written.`; } }
-SHOW.refresh = refresh;
+SHOW.refresh = refresh; SHOW.react = LIFE.react;
 const lang = () => { document.body.classList.toggle('zh', zh()); document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.lang === 'zh') === zh())); };
 SHOW.relang = () => { lang(); drawKj(); }; lang();
-const OLD = {episodes: 'watch', write: 'topics', '': 'watch'};
+const OLD = {episodes: 'watch', write: 'topics', '': 'topics'};
 function tab(e) {
   let k = location.hash.slice(1); k = OLD[k] || k; const was = document.querySelector('.tab:not([hidden])')?.id; const id = k.startsWith('topic-') && k.slice(6), one = TOPICS.some(t => t.id === id);
-  if (!one && !$('p-' + k)?.classList.contains('tab') || k === 'topic') k = 'watch';
+  if (!one && !$('p-' + k)?.classList.contains('tab') || k === 'topic') k = 'topics';
   document.querySelectorAll('.tab').forEach(s => s.hidden = s.id !== (one ? 'p-topic' : 'p-' + k));
   document.querySelectorAll('#tabs a').forEach(a => { const on = a.hash === '#' + (one ? 'topics' : k); a.classList.toggle('on', on); if (on) { a.setAttribute('aria-current', 'page'); const t = $('tabs'); t.scrollLeft = a.offsetLeft - (t.clientWidth - a.offsetWidth) / 2; } else a.removeAttribute('aria-current'); });
   if (one) topic(id); refresh();
