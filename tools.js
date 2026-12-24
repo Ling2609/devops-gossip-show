@@ -173,6 +173,13 @@ function clock() {
 }
 setInterval(clock, 1000); $('ppick').onclick = e => e.target.dataset.p && paper(+e.target.dataset.p); paper(pi);
 
+/* ---------- light and dark: follows the device until the button is used ---------- */
+const root = document.documentElement, sys = matchMedia('(prefers-color-scheme: dark)');
+const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sys.matches;
+const label = () => { $('theme').textContent = dark() ? 'Light mode' : 'Dark mode'; };
+$('theme').onclick = () => { P.theme = dark() ? 'light' : 'dark'; root.dataset.theme = P.theme; save(); };
+new MutationObserver(label).observe(root, {attributeFilter: ['data-theme']}); sys.addEventListener('change', label); label();
+
 /* ---------- routes ---------- */
 function refresh() { if (!$('p-topics').hidden) home(); const x = $('tprog'); if (x && cur) { const p = progress(cur); x.textContent = `${p.done} of ${p.all} done: questions right, tasks finished and answers written.`; } }
 SHOW.refresh = refresh;

@@ -2,7 +2,7 @@
 
 A voiced cartoon revision show: 31 short scenes, about 19 minutes, plus 14 topic pages. Each topic goes from the story to a written answer: watch, remember, do, check, write.
 
-The memory lines are in English and Chinese. Use the switch under the player.
+The memory lines are in English and Chinese. Use the switch at the top of the page. The button beside it changes between light and dark.
 
 Open `index.html` in Chrome or Edge. Keep the `audio` folder next to it: it holds the recorded voices.
 
